@@ -1,5 +1,6 @@
 #!/system/bin/sh
 persist_dir=/data/adb/bootanimation
+TARGET_PATH=""
 
 for i in "/product/media/bootanimation.zip" "/system/product/media/bootanimation.zip" "/oem/media/bootanimation.zip" "/system/media/bootanimation.zip"; do
 	if [ -f "$i" ]; then
