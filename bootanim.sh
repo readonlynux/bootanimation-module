@@ -51,24 +51,24 @@ set_ani(){
 		*) abort_msg 'Could not determine or save the bootanimation path' ;;
 	esac
 	tmp_path="$bootani_path.tmp"
-	if ! cp -f "$user_anipath" "$tmp_path" || ! chmod 644 "$tmp_path" || ! chown "root:root" "$tmp_path"; then
-		rm -f "$tmp_path"
+	if ! cp -f -- "$user_anipath" "$tmp_path" || ! chmod 644 "$tmp_path" || ! chown "root:root" "$tmp_path"; then
+		rm -f -- "$tmp_path"
 		abort_msg 'Copy failed, and custom bootanimation not changed'
 	fi
-	mv -f "$tmp_path" "$bootani_path" || { rm -f "$tmp_path"; abort_msg 'Could not replace bootanimation'; }
-	rm -f "$persist_dir/disable" || abort_msg 'Bootanimation saved but could not be enabled'
+	mv -f -- "$tmp_path" "$bootani_path" || { rm -f -- "$tmp_path"; abort_msg 'Could not replace bootanimation'; }
+	rm -f -- "$persist_dir/disable" || abort_msg 'Bootanimation saved but could not be enabled'
 	log_msg 'Bootanimation saved, it will be applied on next boot'
 	exit
 }
 reset_ani(){
 	[ ! -f "$bootani_path" ] && abort_msg 'No custom bootanimation found to remove'
-	rm -f "$bootani_path" || abort_msg 'Could not remove custom bootanimation'
+	rm -f -- "$bootani_path" || abort_msg 'Could not remove custom bootanimation'
 	log_msg 'Custom bootanimation removed!'
 	exit
 }
 enable_ani(){
 	[ ! -f "$bootani_path" ] && abort_msg 'No custom bootanimation found to enable'
-	rm -f "$persist_dir/disable" || abort_msg 'Could not enable custom bootanimation'
+	rm -f -- "$persist_dir/disable" || abort_msg 'Could not enable custom bootanimation'
 	log_msg 'Custom bootanimation enabled'
 }
 disable_ani(){
